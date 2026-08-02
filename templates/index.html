@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Intrusion Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡 AI Intrusion Detection System</h1>
+
+    <p class="subtitle">
+        Machine Learning Based Network Attack Detection
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <h2>🌐 Network Information</h2>
+
+<label>Duration</label>
+<input type="number" name="duration" value="0" required>
+
+<label>Protocol Type</label>
+<select name="protocol_type">
+    <option value="tcp">TCP</option>
+    <option value="udp">UDP</option>
+    <option value="icmp">ICMP</option>
+</select>
+
+<label>Service</label>
+<select name="service">
+    <option value="http">HTTP</option>
+    <option value="ftp_data">FTP_DATA</option>
+    <option value="private">PRIVATE</option>
+    <option value="other">OTHER</option>
+</select>
+
+<label>Flag</label>
+<select name="flag">
+    <option value="SF">SF</option>
+    <option value="S0">S0</option>
+    <option value="REJ">REJ</option>
+</select>
+
+<label>Source Bytes</label>
+<input type="number" name="src_bytes" value="0">
+
+<label>Destination Bytes</label>
+<input type="number" name="dst_bytes" value="0">
+
+<label>Land</label>
+<input type="number" name="land" value="0">
+
+<label>Wrong Fragment</label>
+<input type="number" name="wrong_fragment" value="0">
+
+<label>Urgent</label>
+<input type="number" name="urgent" value="0">
+
+<label>Hot</label>
+<input type="number" name="hot" value="0">
+
+<h2>🔐 Login & Attack Features</h2>
+
+<label>Failed Logins</label>
+<input type="number" name="num_failed_logins" value="0">
+
+<label>Logged In</label>
+<input type="number" name="logged_in" value="1">
+
+<label>Compromised Count</label>
+<input type="number" name="num_compromised" value="0">
+
+<label>Root Shell</label>
+<input type="number" name="root_shell" value="0">
+
+<label>SU Attempted</label>
+<input type="number" name="su_attempted" value="0">
+
+<label>Root Count</label>
+<input type="number" name="num_root" value="0">
+
+<label>File Creations</label>
+<input type="number" name="num_file_creations" value="0">
+
+<label>Shell Count</label>
+<input type="number" name="num_shells" value="0">
+
+<label>Access Files</label>
+<input type="number" name="num_access_files" value="0">
+
+<label>Outbound Commands</label>
+<input type="number" name="num_outbound_cmds" value="0">
+
+<label>Host Login</label>
+<input type="number" name="is_host_login" value="0">
+
+<label>Guest Login</label>
+<input type="number" name="is_guest_login" value="0">
+
+<h2>📊 Traffic Analysis</h2>
+
+<label>Count</label>
+<input type="number" name="count" value="1">
+
+<label>Service Count</label>
+<input type="number" name="srv_count" value="1">
+
+<label>Serror Rate</label>
+<input type="number" step="any" name="serror_rate" value="0">
+
+<label>Service Serror Rate</label>
+<input type="number" step="any" name="srv_serror_rate" value="0">
+
+<label>Rerror Rate</label>
+<input type="number" step="any" name="rerror_rate" value="0">
+
+<label>Service Rerror Rate</label>
+<input type="number" step="any" name="srv_rerror_rate" value="0">
+
+<label>Same Service Rate</label>
+<input type="number" step="any" name="same_srv_rate" value="1">
+
+<label>Different Service Rate</label>
+<input type="number" step="any" name="diff_srv_rate" value="0">
+
+<label>Service Different Host Rate</label>
+<input type="number" step="any" name="srv_diff_host_rate" value="0">
+
+<h2>🖥 Destination Host Information</h2>
+
+<label>Destination Host Count</label>
+<input type="number" name="dst_host_count" value="255">
+
+<label>Destination Host Service Count</label>
+<input type="number" name="dst_host_srv_count" value="255">
+
+<label>Destination Host Same Service Rate</label>
+<input type="number" step="any" name="dst_host_same_srv_rate" value="1">
+
+<label>Destination Host Different Service Rate</label>
+<input type="number" step="any" name="dst_host_diff_srv_rate" value="0">
+
+<label>Destination Host Same Source Port Rate</label>
+<input type="number" step="any" name="dst_host_same_src_port_rate" value="1">
+
+<label>Destination Host Service Different Host Rate</label>
+<input type="number" step="any" name="dst_host_srv_diff_host_rate" value="0">
+
+<label>Destination Host Serror Rate</label>
+<input type="number" step="any" name="dst_host_serror_rate" value="0">
+
+<label>Destination Host Service Serror Rate</label>
+<input type="number" step="any" name="dst_host_srv_serror_rate" value="0">
+
+<label>Destination Host Rerror Rate</label>
+<input type="number" step="any" name="dst_host_rerror_rate" value="0">
+
+<label>Destination Host Service Rerror Rate</label>
+<input type="number" step="any" name="dst_host_srv_rerror_rate" value="0">
+
+<button type="submit">
+    🔍 Detect Intrusion
+</button>
+
+{% if prediction %}
+
+<div class="result">
+
+    <h2>🚨 Detection Result</h2>
+
+    {% if prediction == "Attack" %}
+
+        <p class="attack">
+            {{ prediction }}
+        </p>
+
+    {% else %}
+
+        <p class="normal">
+            {{ prediction }}
+        </p>
+
+    {% endif %}
+
+    <h3>
+        Confidence : {{ confidence }} %
+    </h3>
+
+</div>
+
+{% endif %}
+
+</form>
+
+<div id="history">
+
+    <h2>📜 Prediction History</h2>
+
+    <ul id="history-list">
+
+    </ul>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

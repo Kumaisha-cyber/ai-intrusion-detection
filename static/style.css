@@ -1,0 +1,273 @@
+/* ===========================
+   AI Intrusion Detection System
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+
+}
+
+.container{
+
+    width:100%;
+    max-width:900px;
+
+    background:#ffffff;
+
+    border-radius:15px;
+
+    padding:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+}
+
+h1{
+
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#555;
+    margin-bottom:30px;
+
+}
+
+h2{
+
+    margin-top:25px;
+    margin-bottom:15px;
+    color:#2563eb;
+    border-bottom:2px solid #e5e7eb;
+    padding-bottom:8px;
+
+}
+
+label{
+
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+
+}
+
+input,
+select{
+
+    width:100%;
+    padding:12px;
+
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+
+    margin-bottom:15px;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+input:focus,
+select:focus{
+
+    border:2px solid #2563eb;
+
+}
+
+button{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:15px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.result{
+
+    margin-top:30px;
+
+    padding:20px;
+
+    background:#ecfdf5;
+
+    border-left:6px solid #22c55e;
+
+    border-radius:10px;
+
+}
+
+.result h2{
+
+    color:#15803d;
+
+    border:none;
+
+    margin-bottom:10px;
+
+}
+
+.result p{
+
+    font-size:18px;
+
+    margin:8px 0;
+
+}
+
+@media(max-width:768px){
+
+    .container{
+
+        padding:20px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    button{
+
+        font-size:16px;
+
+    }
+
+}
+
+/* ===========================
+   Prediction Result
+=========================== */
+
+.result{
+
+    margin-top:30px;
+    text-align:center;
+
+}
+
+.normal{
+
+    background:#16a34a;
+    color:white;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+.attack{
+
+    background:#dc2626;
+    color:white;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+.result h3{
+
+    margin-top:15px;
+    color:#1e293b;
+
+}
+
+/* Prediction History */
+
+#history{
+
+    margin-top:40px;
+
+    padding:20px;
+
+    background:#f8fafc;
+
+    border-radius:10px;
+
+}
+
+#history h2{
+
+    margin-bottom:15px;
+
+    color:#2563eb;
+
+}
+
+#history ul{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+#history li{
+
+    padding:12px;
+
+    margin-bottom:10px;
+
+    background:white;
+
+    border-left:5px solid #2563eb;
+
+    border-radius:8px;
+
+}
